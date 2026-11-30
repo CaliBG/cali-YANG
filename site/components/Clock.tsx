@@ -55,14 +55,14 @@ export default function Clock() {
         text={`${time}${suffix}`}
         letterDelayMs={40}
         scrambleColors={false}
-        className={`lg:hidden p-2 uppercase ${ARROW_FULLSCREEN_DOM_COLOR_TRANSITION} `}
+        className={`lg:hidden tabular-nums p-2 uppercase ${ARROW_FULLSCREEN_DOM_COLOR_TRANSITION} `}
       />
       {/* 桌面时钟 */}
       <AsciiScramble
         text={`GMT+8 CN ${time}${suffix}`}
         letterDelayMs={40}
         scrambleColors={false}
-        className="hidden lg:inline p-2 uppercase"
+        className="hidden lg:inline tabular-nums p-2 uppercase"
       />
     </>
   );

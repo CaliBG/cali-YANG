@@ -68,7 +68,7 @@ export default function HomeFooter() {
           className="col-span-12 md:col-end-12 xl:col-end-11 text-right pointer-events-auto"
         />
       </div>
-      <div className="absolute inset-0 flex flex-col justify-end px-4 lg:px-14 py-18 lg:py-24 font-mono-2 text-sm lg:text-base">
+      <div className="absolute inset-0 flex flex-col justify-end px-4 lg:px-14 py-18 lg:py-24 font-sans text-sm lg:text-base">
         <div className="flex lg:flex-row flex-col justify-between w-full">
           <a className={FOOTER_LINK_CLASS} href="mailto:yzs13968803946@qq.com">
             <AsciiScramble text="yzs13968803946@qq.com" startDelayMs={300} />

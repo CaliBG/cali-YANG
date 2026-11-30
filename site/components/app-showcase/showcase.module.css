@@ -103,7 +103,7 @@
   position: absolute; width: 51%; right: 6%; top: 50%; transform: translateY(-50%) rotate(3deg);
   color: #2b392f; background: #faf8eb; padding: 4.2cqw 3.4cqw;
   box-shadow: .5cqw 1.6cqw 3cqw #344b382c;
-  font-family: ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums;
+  font-family: var(--font-sans); font-variant-numeric: tabular-nums;
 }
 .receipt::after {
   content: ""; position: absolute; top: calc(100% - 1px); inset-inline: 0; height: 1.2cqw;

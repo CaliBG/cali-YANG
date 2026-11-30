@@ -109,7 +109,7 @@ export default function PasscodeUnlockScreen({
       />
       <div className="relative" aria-hidden="true">
         <span
-          className={`-top-10 left-1/2 absolute font-mono text-sm whitespace-nowrap -translate-x-1/2 select-none transition-colors ${
+          className={`-top-10 left-1/2 absolute font-sans text-sm whitespace-nowrap -translate-x-1/2 select-none transition-colors ${
             success ? "text-l1" : "text-l3"
           }`}
         >
@@ -122,7 +122,7 @@ export default function PasscodeUnlockScreen({
             return (
               <div
                 key={i}
-                className="flex justify-center items-center rounded-full w-12 h-12 font-mono tabular-nums text-l1 text-lg transition-shadow duration-300 ease-66"
+                className="flex justify-center items-center rounded-full w-12 h-12 font-sans tabular-nums text-l1 text-lg transition-shadow duration-300 ease-66"
                 style={{
                   boxShadow: `inset 0 0 0 4px var(${
                     filled || current ? "--label-1" : "--label-3"

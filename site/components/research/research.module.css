@@ -27,7 +27,7 @@
 
 .asOf, .kicker, .cardMeta dt, .metadata dt {
   color: var(--label-2);
-  font: .78rem/1.55 var(--font-mono-2), monospace;
+  font: .78rem/1.55 var(--font-sans);
 }
 
 .cards {

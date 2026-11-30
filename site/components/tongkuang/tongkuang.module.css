@@ -2,7 +2,7 @@
 .caseStudy button,.scrollStory button{font:inherit;cursor:pointer}
 .caseStudy a,.caseStudy button,.scrollStory a,.scrollStory button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .caseStudy :is(a,button,input):focus-visible,.scrollStory :is(a,button):focus-visible{outline:2px solid var(--label-1);outline-offset:6px}
-.eyebrow,.mono{font-family:var(--font-mono-2),monospace;font-size:11px;line-height:1.6;letter-spacing:.055em;font-variant-numeric:tabular-nums}
+.eyebrow,.mono{font-family:var(--font-sans);font-size:11px;line-height:1.6;letter-spacing:.055em;font-variant-numeric:tabular-nums}
 .eyebrow{display:block;color:var(--label-2);margin-bottom:22px}
 .caseHero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5%;min-height:620px}
 .heroCopy{position:relative;z-index:1;padding:32px 0 64px}
@@ -12,12 +12,12 @@
 .heroLinks a,.textLink{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-height:44px;font-size:14px;text-decoration:none;border-bottom:1px solid var(--label-3);transition:opacity .2s,transform .2s}
 .heroLinks a:hover,.textLink:hover{opacity:.65;transform:translateY(-2px)}
 .heroVisual{height:600px;position:relative;overflow:hidden;background:var(--background-elevated);border-radius:6px}
-.heroStamp{position:absolute;left:28px;top:28px;font-family:var(--font-mono-2),monospace;font-size:10px;letter-spacing:.04em;line-height:1.7;z-index:1}
+.heroStamp{position:absolute;left:28px;top:28px;font-family:var(--font-sans);font-size:10px;letter-spacing:.04em;line-height:1.7;z-index:1}
 .heroVisual img{position:absolute;height:470px;width:auto;max-width:70%;object-fit:contain;bottom:-32px;filter:drop-shadow(0 18px 20px #0002)}
 .heroVisual .frontPhone{left:11%;transform:rotate(-9deg)}
 .heroVisual .backPhone{right:1%;height:420px;bottom:60px;transform:rotate(12deg)}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;border-block:1px solid var(--line);padding-block:27px;margin-top:32px}
-.facts dt{font-family:var(--font-mono-2),monospace;font-size:10px;color:var(--label-2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.facts dt{font-family:var(--font-sans);font-size:10px;color:var(--label-2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
 .facts dd{font-size:13px;line-height:1.7}
 .chapterNav{display:flex;flex-wrap:wrap;gap:14px 30px;padding:25px 0;font-size:12px;color:var(--label-2)}
 .chapterNav a{min-height:36px;display:flex;align-items:center;transition:color .2s}.chapterNav a:hover{color:var(--label-1)}
@@ -31,7 +31,7 @@
 .modeExplorer{display:grid;grid-template-columns:1fr 1fr;gap:10%;align-items:stretch}
 .modeTabs{display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .modeTabs button{display:flex;align-items:center;gap:22px;border-bottom:1px solid var(--line);padding:22px 12px;text-align:left;font-size:20px;transition:background .25s,padding .25s;color:var(--label-2)}
-.modeTabs button>span:first-child{font-family:var(--font-mono-2),monospace;font-size:12px;opacity:.6}.modeTabs button>span:last-child{margin-left:auto}
+.modeTabs button>span:first-child{font-family:var(--font-sans);font-size:12px;opacity:.6}.modeTabs button>span:last-child{margin-left:auto}
 .modeTabs button[aria-selected=true]{background:var(--selection-bg);color:#0f1111;padding-left:22px}.modeTabs button:hover{color:var(--label-1)}.modeTabs button[aria-selected=true]:hover{color:#0f1111}
 .modeDescription{padding:42px 0;animation:tk-reveal .35s ease both}.modeDescription h3{font-size:30px;line-height:1.3;letter-spacing:-.025em;max-width:420px;margin-bottom:20px;font-weight:500;text-wrap:balance}
 .modeDescription p{font-size:15px;line-height:1.8;color:var(--label-2);max-width:420px}.modeDescription small{display:block;color:var(--label-2);font-size:11px;line-height:1.9;margin-top:28px;max-width:410px}

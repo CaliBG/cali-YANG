@@ -15,7 +15,7 @@ import { DOTTED_BORDER_BASE } from "@/lib/ui-classes";
 import { usePathname } from "next/navigation";
 
 const FOOTER_ITEM_CLASS = `${DOTTED_BORDER_BASE} inline-block -mx-1 px-1 py-0.5 text-l2 lg:hover:text-l1 text-sm transition-colors`;
-const VALUE_CLASS = "font-mono tabular-nums text-l2 text-sm";
+const VALUE_CLASS = "font-sans tabular-nums text-l2 text-sm";
 
 const MONTHS = [
   "Jan",
@@ -137,7 +137,7 @@ export default function ArticleFooter({ updated }: { updated: string }) {
         <div className="hidden lg:block font-sans font-semibold text-l1 text-sm">
           Links
         </div>
-        <div className="flex flex-col items-start gap-1 font-mono">
+        <div className="flex flex-col items-start gap-1 font-sans">
           <TransitionLink className={FOOTER_ITEM_CLASS} href="/">
             <AsciiScramble text="Home" startDelayMs={300} letterDelayMs={20} />
           </TransitionLink>
@@ -160,7 +160,7 @@ export default function ArticleFooter({ updated }: { updated: string }) {
             />
           </button>
         </div>
-        <div className="flex flex-col items-start gap-1 font-mono">
+        <div className="flex flex-col items-start gap-1 font-sans">
           <a
             href="https://xhslink.com/m/9VQT99pmKGj"
             target="_blank"

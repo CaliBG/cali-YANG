@@ -236,8 +236,9 @@ export default function AsciiScramble({
         ? { color: t < startAt + letterDelayMs ? colors[0] : colors[1] }
         : undefined;
       return (
-        <span key={key} style={colorStyle}>
-          {randomChar()}
+        <span key={key} style={{ display: "inline-block", position: "relative" }}>
+          <span style={{ visibility: "hidden" }}>{unit.char}</span>
+          <span aria-hidden="true" style={{ ...colorStyle, position: "absolute", inset: 0, textAlign: "center" }}>{randomChar()}</span>
         </span>
       );
     }

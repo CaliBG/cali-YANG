@@ -42,8 +42,6 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{__html:`try{const t=localStorage.getItem("theme");const dark=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.add(dark?"dark":"light")}catch{}`}}/>
         <style>{[
         ["tiktok", "/fonts/TikTokSans.woff2", "100 900"],
-        ["mono", "/fonts/GeistMono[wght].woff2", "100 900"],
-        ["tronica-mono", "/fonts/DepartureMono-Regular.woff2", "400"],
       ].map(([family,url,weight]) => `@font-face{font-family:"${family}";src:url("${asset(url)}");font-weight:${weight};font-display:swap;}`).join("\n")}</style></head>
       <body>
         <LanguageProvider>

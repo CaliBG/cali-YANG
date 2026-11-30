@@ -92,7 +92,7 @@ function NavHintPanel({ visible }: { visible: boolean }) {
   return (
     <div className="hidden top-24 right-0 left-0 z-50 fixed lg:flex flex-row-reverse px-4 lg:px-14">
       <div
-        className="flex flex-col bg-be p-2 font-mono-2 text-l1 xl:basis-1/3 basis-1/2"
+        className="flex flex-col bg-be p-2 font-sans text-l1 xl:basis-1/3 basis-1/2"
         style={{
           opacity: shown ? 1 : 0,
           transition: "opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1)",
@@ -184,7 +184,7 @@ export default function Header() {
       </div>
       <StaggeredMenu onAnchor={scrollToAnchor} />
       <div
-        className={`z-50 fixed inset-0 flex flex-col justify-end font-mono-2 pointer-events-none ${ARROW_FULLSCREEN_DOM_COLOR_TRANSITION} ${
+        className={`z-50 fixed inset-0 flex flex-col justify-end font-sans pointer-events-none ${ARROW_FULLSCREEN_DOM_COLOR_TRANSITION} ${
           past ? "text-white" : "text-l1"
         }`}
       >

@@ -19,7 +19,7 @@ import AppGallery, { AppHero } from "@/components/app-showcase/AppGallery";
 function MetaRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex gap-4 py-2 border-line border-b text-sm lg:text-base">
-      <span className="w-24 text-l3 uppercase shrink-0 font-mono-2">{label}</span>
+      <span className="w-24 text-l3 uppercase shrink-0 font-sans">{label}</span>
       <span className="text-l1">{value}</span>
     </div>
   );
@@ -120,10 +120,10 @@ export default function YzsWorkBody({ work }: { work: YzsWork }) {
       {!work.presentation && work.images.length > 1 && (
         <section className="my-16">
           <div className="mb-8 flex items-center justify-between border-b border-line pb-3">
-            <h3 className="font-mono-2 text-xs uppercase tracking-widest text-l3">
+            <h3 className="font-sans text-xs uppercase tracking-widest text-l3">
               {zh ? "完整作品图集 · 全尺寸展示" : "Full Gallery · Complete Dimensions"}
             </h3>
-            <span className="font-mono-2 text-xs text-l3">
+            <span className="font-sans text-xs text-l3">
               {work.images.length} {zh ? "张照片 · 点击可放大" : "photos · click to zoom"}
             </span>
           </div>

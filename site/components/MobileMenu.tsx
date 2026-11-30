@@ -10,7 +10,7 @@ export default function MobileMenu({onClose,onAnchor}:{onClose:()=>void; onAncho
   const zh = lang === "zh";
   const linkClass = DOTTED_BORDER_BASE + " p-2 uppercase";
   return <nav aria-label={zh ? "主导航" : "Main navigation"}
-    className="fixed inset-0 z-40 flex flex-col justify-center items-start bg-be text-l1 px-6 py-6 font-mono-2 text-[10svw]">
+    className="fixed inset-0 z-40 flex flex-col justify-center items-start bg-be text-l1 px-6 py-6 font-sans text-[10svw]">
     <TransitionLink href="/" className={linkClass} onClick={onClose}>{zh ? "首页" : "Home"}</TransitionLink>
     {([
       ["#selected-work", zh ? "作品" : "Work"],

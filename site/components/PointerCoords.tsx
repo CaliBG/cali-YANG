@@ -32,7 +32,7 @@ export default function PointerCoords({
       text={`${tx} X ${ty} Y`}
       letterDelayMs={40}
       scrambleColors={false}
-      className={`${dottedClass} hidden lg:inline lg:bottom-7 lg:left-1/2 lg:fixed p-2 lg:-translate-x-1/2 cursor-pointer pointer-events-auto`}
+      className={`${dottedClass} hidden lg:inline tabular-nums lg:bottom-7 lg:left-1/2 lg:fixed p-2 lg:-translate-x-1/2 cursor-pointer pointer-events-auto`}
       onClick={() => scrollEnv.scrollToTop("smooth")}
       {...rest}
     />

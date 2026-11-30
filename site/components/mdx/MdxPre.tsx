@@ -52,7 +52,7 @@ function tokenCssColor(types: readonly string[]): string {
   return "var(--label-1)";
 }
 
-const COPY_BUTTON_CLASS = `${DOTTED_BORDER_BASE} cursor-pointer px-1 py-0.5 font-mono text-xs uppercase tracking-wide text-(--label-2) transition-colors lg:hover:text-(--label-1) focus-visible:text-(--label-1) focus-visible:outline-none focus-visible:before:border-l1`;
+const COPY_BUTTON_CLASS = `${DOTTED_BORDER_BASE} cursor-pointer px-1 py-0.5 font-sans text-xs uppercase tracking-wide text-(--label-2) transition-colors lg:hover:text-(--label-1) focus-visible:text-(--label-1) focus-visible:outline-none focus-visible:before:border-l1`;
 
 function CopyButton({ code }: { code: string }) {
   const [copied, setCopied] = useState(false);
@@ -98,14 +98,14 @@ export default function MdxPre({
   return (
     <div className="group my-6 overflow-hidden rounded-xl bg-[rgba(var(--label-d),0.03)]">
       <div className="flex items-center justify-between px-3 py-2 shadow-[inset_0_-1px_0_0_var(--line)] lg:px-4">
-        <span className="px-1 font-mono text-xs tracking-wide text-(--label-3)">
+        <span className="px-1 font-sans text-xs tracking-wide text-(--label-3)">
           {languageLabel(language)}
         </span>
         <CopyButton code={src} />
       </div>
       <Highlight code={src} language={language as Language}>
         {({ tokens, getLineProps, getTokenProps }) => (
-          <pre className="overflow-x-auto px-4 py-2 font-mono text-xs leading-relaxed text-(--label-1) lg:px-5 lg:py-2.5 lg:text-sm ">
+          <pre className="overflow-x-auto px-4 py-2 font-sans text-xs leading-relaxed text-(--label-1) lg:px-5 lg:py-2.5 lg:text-sm ">
             <code className={`language-${language}`}>
               {tokens.map((line, i) => {
                 const lineProps = getLineProps({ line });

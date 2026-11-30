@@ -228,7 +228,7 @@ export default function StackGallery({
         })}
       </div>
       {total > 1 && (
-        <p className="relative z-10 mt-12 text-center font-mono-2 text-l3 text-xs uppercase">
+        <p className="relative z-10 mt-12 text-center font-sans text-l3 text-xs uppercase">
           {lang === "zh"
             ? `拖拽或点击换牌 · ${total} 张`
             : `Drag or click to shuffle · ${total}`}

@@ -1,9 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "tiktok", sans-serif;
-  --font-mono: "mono", monospace;
-  --font-mono-2: "tronica-mono", monospace;
+  --font-sans: "tiktok", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
 
   --color-l1: var(--label-1);
   --color-l2: var(--label-2);
@@ -80,7 +78,12 @@
     }
   }
 
+  code, kbd, samp, pre {
+    font-family: var(--font-sans);
+  }
+
   body {
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background-color: var(--background-1);
