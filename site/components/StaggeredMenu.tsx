@@ -109,14 +109,16 @@ export default function StaggeredMenu({ onAnchor }: { onAnchor: (anchor: string)
           <a href={asset(item.href)} onClick={event => navigate(event, item)} aria-current={!item.anchor && pathname.replace(/\/$/, "") === item.href.replace(/\/$/, "") ? "page" : undefined}>
             <span className={styles.itemLabel}>{item.label}</span><span className={styles.number} aria-hidden="true">{String(index+1).padStart(2,"0")}</span>
           </a>
-        </li>)}</ol>
+        </li>)}
+          {[ThemeToggle, SoundToggle, LangToggle].map((Control, index) => <li key={index} className={styles.item} style={{ "--item": items.length + index } as CSSProperties}>
+            <div className={styles.settingRow}>
+              <Control dottedClass={`${styles.setting} ${styles.itemLabel}`} initialStartDelayMs={0} />
+              <span className={styles.number} aria-hidden="true">{String(items.length + index + 1).padStart(2, "0")}</span>
+            </div>
+          </li>)}
+        </ol>
       </nav>
       <div className={styles.bottom}>
-        <div className={styles.settings} aria-label={zh ? "显示与声音设置" : "Display and sound settings"}>
-          <ThemeToggle dottedClass={styles.setting} initialStartDelayMs={0}/>
-          <SoundToggle dottedClass={styles.setting} initialStartDelayMs={0}/>
-          <LangToggle dottedClass={styles.setting} initialStartDelayMs={0}/>
-        </div>
         <div className={styles.socials} aria-label={zh ? "社交链接" : "Social links"}>
           {SOCIAL_LINKS.map(([label, href], index) => <a key={href} href={href} target="_blank" rel="noopener noreferrer" style={{ "--item": index } as CSSProperties}>{label}<span aria-hidden="true">↗</span></a>)}
         </div>
