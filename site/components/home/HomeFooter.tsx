@@ -1,5 +1,7 @@
 "use client";
 
+import { SOCIAL_LINKS } from "@/lib/social-links";
+
 // Footer #contact（docs/13-homepage.md §9，模块 28192，SSR 行 311–356）
 // - footer 整体 pointer-events-none（穿透给背景 cnt.gltf 模型/视差），
 //   文字 span 与链接单独 pointer-events-auto
@@ -18,14 +20,7 @@ const WDTH_120 = { fontVariationSettings: '"wdth" 120' } as const;
 const FOOTER_LINK_CLASS =
   "block before:absolute relative before:inset-0 p-2 lg:hover:before:border-l1 before:border-2 before:border-transparent active:before:border-l1 before:border-dotted uppercase before:content-[''] before:transition-colors before:duration-200 cursor-pointer pointer-events-auto before:pointer-events-none";
 
-const SOCIAL_LINKS: Array<[label: string, href: string]> = [
-  ["RedNote", "https://xhslink.com/m/9VQT99pmKGj"],
-  ["Bilibili", "https://b23.tv/C6YHUGG"],
-  ["NetEase Music", "https://music.163.com/#/artist?id=121587079"],
-  ["YouTube", "https://www.youtube.com/@yzs-cali-yang"],
-  ["Instagram", "https://www.instagram.com/caliyang0693"],
-  ["Douyin", "https://www.douyin.com/user/MS4wLjABAAAAwZDZH1-khE631mUgvp1U0ZsJM7w-yoLCMUymkTEPzxiA1Y5peo-hNZLApZ4LORoi"],
-];
+
 
 export default function HomeFooter() {
   const footerRef = useWebGLSectionRef("footer");

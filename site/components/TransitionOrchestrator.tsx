@@ -7,17 +7,17 @@ import { customCubic } from "@/lib/easing";
 
 type Phase = "idle" | "cover" | "wait" | "reveal";
 
-/** The circular route/menu wipe needs no WebGL context. Initial HTML is already visible. */
+/** The circular route wipe needs no WebGL context. Initial HTML is already visible. */
 export default function TransitionOrchestrator() {
   const router = useRouter();
   const pathname = usePathname();
-  const { menuOpen, targetHref, navigationReplace, clearNavigation, setAllowScrambleLines } = useFullscreenTransition();
+  const { targetHref, navigationReplace, clearNavigation, setAllowScrambleLines } = useFullscreenTransition();
   const [phase, setPhase] = useState<Phase>("idle");
   const [mounted, setMounted] = useState(false);
   const mask = useRef<HTMLDivElement>(null);
   const progress = useRef(0);
   const from = useRef("");
-  const covered = phase === "idle" ? menuOpen : phase !== "reveal";
+  const covered = phase !== "idle" && phase !== "reveal";
 
   useEffect(() => {
     if (phase === "idle" && targetHref) setPhase("cover");
@@ -25,8 +25,8 @@ export default function TransitionOrchestrator() {
       clearNavigation();
       setPhase("reveal");
     }
-    if (targetHref || menuOpen) setMounted(true);
-  }, [phase, pathname, targetHref, menuOpen, clearNavigation]);
+    if (targetHref) setMounted(true);
+  }, [phase, pathname, targetHref, clearNavigation]);
 
   useEffect(() => {
     setAllowScrambleLines(phase === "idle" || phase === "reveal");
@@ -53,13 +53,13 @@ export default function TransitionOrchestrator() {
         else router.push(targetHref);
       } else if (phase === "reveal") {
         setPhase("idle");
-      } else if (phase === "idle" && !menuOpen) {
+      } else if (phase === "idle") {
         setMounted(false);
       }
     };
     frame = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(frame);
-  }, [mounted, covered, phase, targetHref, pathname, navigationReplace, router, clearNavigation, menuOpen]);
+  }, [mounted, covered, phase, targetHref, pathname, navigationReplace, router, clearNavigation]);
 
   return mounted ? <div ref={mask} aria-hidden="true" className="fixed inset-0 z-30 pointer-events-none bg-be"
     style={{maskImage:"radial-gradient(circle, transparent 110vmax, black 122vmax)"}} /> : null;
