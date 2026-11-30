@@ -5,6 +5,7 @@ import { useLanguage } from "@/lib/language";
 import { validInvitation } from "@/lib/invitation";
 import styles from "./invitation.module.css";
 import FallingGlass from "./FallingGlass";
+import CodeSlots, { type CodeSlotsStatus } from "./CodeSlots";
 
 const WarmupContext = createContext(false);
 export const useInvitationWarmup = () => useContext(WarmupContext);
@@ -15,9 +16,9 @@ export default function InvitationGate({ children }: { children: ReactNode }) {
   const [phase, setPhase] = useState<"locked" | "opening" | "open">("locked");
   const [value, setValue] = useState("");
   const [error, setError] = useState(false);
+  const [status, setStatus] = useState<CodeSlotsStatus>("idle");
   const [warmup, setWarmup] = useState(false);
   const [hydrated, setHydrated] = useState(false);
-  const input = useRef<HTMLInputElement>(null);
   const dialog = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const locked = phase !== "open";
@@ -31,7 +32,7 @@ export default function InvitationGate({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (hydrated && matchMedia("(hover: hover) and (pointer: fine)").matches) input.current?.focus({ preventScroll: true });
+    if (hydrated && matchMedia("(hover: hover) and (pointer: fine)").matches) dialog.current?.querySelector<HTMLInputElement>("input")?.focus({ preventScroll: true });
   }, [hydrated]);
 
   useEffect(() => {
@@ -77,18 +78,26 @@ export default function InvitationGate({ children }: { children: ReactNode }) {
   }, [phase]);
 
   const submit = (code = value) => {
-    if (phase !== "locked") return;
+    if (phase !== "locked" || status !== "idle" || code.length !== 4) return;
     // Evaluate on every attempt, including tabs left open across midnight.
     if (!validInvitation(code)) {
       setError(true);
-      input.current?.focus({ preventScroll: true });
-      requestAnimationFrame(() => input.current?.select());
+      setStatus("error");
+      dialog.current?.querySelector<HTMLInputElement>("input")?.focus({ preventScroll: true });
       return;
     }
     setError(false);
-    input.current?.blur();
-    setPhase("opening");
+    setStatus("success");
+    dialog.current?.querySelector<HTMLInputElement>("input")?.blur();
   };
+
+  useEffect(() => {
+    if (status !== "success") return;
+    // Let the merged wash and check finish before the glass falls away.
+    const duration = matchMedia("(prefers-reduced-motion: reduce)").matches ? 220 : 720;
+    const timer = window.setTimeout(() => setPhase("opening"), duration);
+    return () => clearTimeout(timer);
+  }, [status]);
 
   const keyboard = (event: KeyboardEvent<HTMLDivElement>) => {
     event.stopPropagation(); // Do not trigger the site's sound/scroll shortcuts.
@@ -110,23 +119,14 @@ export default function InvitationGate({ children }: { children: ReactNode }) {
       <div className={styles.panel}>
         <form onSubmit={event => { event.preventDefault(); submit(); }} noValidate>
           <label id="invitation-title" className={styles.label} htmlFor="invitation-code">{zh ? "请输入邀请码" : "Enter invitation code"}</label>
-          <div className={styles.codeField} data-error={error || undefined}>
-            <input ref={input} id="invitation-code" name="invitation-code" type="text" inputMode="numeric" pattern="[0-9]{4}"
-              autoComplete="off" enterKeyHint="go" maxLength={4} spellCheck={false} value={value}
-              disabled={!hydrated} readOnly={phase === "opening"} aria-invalid={error} aria-describedby="invitation-feedback"
-              onPaste={event => {
-                event.preventDefault();
-                const next = event.clipboardData.getData("text").normalize("NFKC").replace(/\D/g, "").slice(0, 4);
-                setValue(next); setError(false);
-                if (next.length === 4) submit(next);
-              }}
-              onChange={event => {
-                const next = event.target.value.normalize("NFKC").replace(/\D/g, "").slice(0, 4);
-                setValue(next); setError(false);
-                if (next.length === 4) submit(next);
-              }} />
-            <div className={styles.digits} aria-hidden="true">{[0, 1, 2, 3].map(i => <span key={i} data-active={value.length === i || undefined}>{value[i] || <i />}</span>)}</div>
-          </div>
+          <CodeSlots id="invitation-code" length={4} value={value} status={status}
+            disabled={!hydrated} ariaLabel={zh ? "四位邀请码" : "Four-digit invitation code"}
+            ariaDescribedBy="invitation-feedback" acceptedLabel={zh ? "邀请码正确" : "Code accepted"}
+            countLabel={(count, total) => zh ? `已输入 ${count} 位，共 ${total} 位` : `${count} of ${total} digits entered`}
+            onChange={code => { setValue(code); setStatus("idle"); if (code) setError(false); }}
+            onComplete={code => submit(code)}
+            accentColor="#f5f5f5" inkColor="#f5f5f5" slotColor="#27272a" digitColor="#18181b" dangerColor="#ff3b30"
+            slotSize={44} gap={8} radius={12} bounce={0.2} settle={0.3} rise={8} cascade={20} />
           <p id="invitation-feedback" className={styles.feedback} role="status" aria-live="polite">
             {error ? (zh ? "邀请码不正确，请重试" : "Incorrect code. Please try again.") : "\u00a0"}
           </p>
