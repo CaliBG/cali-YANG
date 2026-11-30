@@ -1,15 +1,16 @@
 "use client";
 
-import { SOCIAL_LINKS } from "@/lib/social-links";
+import { SOCIAL_LINKS, SOCIAL_NAMES_ZH } from "@/lib/social-links";
 
 // Footer #contact（docs/13-homepage.md §9，模块 28192，SSR 行 311–356）
 // - footer 整体 pointer-events-none（穿透给背景 cnt.gltf 模型/视差），
 //   文字 span 与链接单独 pointer-events-auto
-// - 大字/邮箱/社交链接全部 ScrambleText startDelayMs 300；Create/Extraordinary reverse
+// - 大字与邮箱使用 ScrambleText；社交链接复用侧栏平台图标。
 // - footer 元素注册为 WebGL section "footer"（cnt.gltf 锚点 + 玻璃折射宿主）
 
 import { useWebGLSectionRef } from "@/components/webgl/store";
 import AsciiScramble from "@/components/AsciiScramble";
+import SocialIcon from "@/components/SocialIcon";
 import { useLanguage } from "@/lib/language";
 
 const FOOTER_ROW_CLASS =
@@ -69,20 +70,22 @@ export default function HomeFooter() {
         />
       </div>
       <div className="absolute inset-0 flex flex-col justify-end px-4 lg:px-14 py-18 lg:py-24 font-sans text-sm lg:text-base">
-        <div className="flex lg:flex-row flex-col justify-between w-full">
+        <div className="flex lg:flex-row flex-col lg:items-center justify-between gap-3 w-full">
           <a className={FOOTER_LINK_CLASS} href="mailto:yzs13968803946@qq.com">
             <AsciiScramble text="yzs13968803946@qq.com" startDelayMs={300} />
           </a>
-          <div className="flex flex-row flex-wrap items-center gap-2 lg:gap-4">
+          <div className="flex items-center justify-between w-full max-w-[360px] lg:w-[384px] lg:max-w-none" aria-label={zh ? "个人主页" : "Social profiles"}>
             {SOCIAL_LINKS.map(([label, href]) => (
               <a
                 key={label}
-                className={FOOTER_LINK_CLASS}
+                className="flex shrink-0 items-center justify-center size-11 rounded-xl text-l1 pointer-events-auto transition-colors hover:text-[#4466ff] hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4466ff]"
                 target="_blank"
                 rel="noopener noreferrer"
                 href={href}
+                title={zh ? SOCIAL_NAMES_ZH[label] : label}
+                aria-label={`${zh ? SOCIAL_NAMES_ZH[label] : label}${zh ? "（新窗口打开）" : " (opens in a new tab)"}`}
               >
-                <AsciiScramble text={label} startDelayMs={300} />
+                <SocialIcon platform={label} />
               </a>
             ))}
           </div>

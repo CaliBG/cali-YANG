@@ -1,6 +1,6 @@
 # Social icons
 
-The sidebar uses self-contained SVG platform marks from [Simple Icons](https://github.com/simple-icons/simple-icons), distributed under CC0. The six original profile URLs are unchanged. Marks inherit the interface colour; each link keeps a localized accessible name, title and a 44 × 44 CSS pixel touch target.
+The sidebar and homepage footer use self-contained SVG platform marks from [Simple Icons](https://github.com/simple-icons/simple-icons), distributed under CC0. The six original profile URLs are unchanged. Marks inherit the interface colour; each link keeps a localized accessible name, title and a 44 × 44 CSS pixel touch target.
 
 Sources (retrieved 2026-11-30):
 

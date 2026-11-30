@@ -9,7 +9,7 @@ const paths: Record<string, string> = {
 };
 
 export default function SocialIcon({ platform }: { platform: string }) {
-  return <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-social-icon={platform}>
+  return <svg width={platform === "RedNote" ? 30 : 24} height={platform === "RedNote" ? 30 : 24} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-social-icon={platform}>
     <path d={paths[platform]} />
   </svg>;
 }

@@ -8,7 +8,7 @@ import { asset } from "@/lib/asset";
 import { useLanguage } from "@/lib/language";
 import { useFullscreenTransition } from "@/lib/fullscreen-transition";
 import { scrollEnv, useContainerEl } from "@/lib/scroll-env";
-import { SOCIAL_LINKS } from "@/lib/social-links";
+import { SOCIAL_LINKS, SOCIAL_NAMES_ZH } from "@/lib/social-links";
 import ThemeToggle from "./ThemeToggle";
 import SoundToggle from "./SoundToggle";
 import LangToggle from "./LangToggle";
@@ -73,7 +73,6 @@ export default function StaggeredMenu({ onAnchor }: { onAnchor: (anchor: string)
     };
   }, [menuOpen, container, setMenuOpen]);
 
-  const socialNames: Record<string, string> = { RedNote: "小红书", Bilibili: "哔哩哔哩", "NetEase Music": "网易云音乐", YouTube: "YouTube", Instagram: "Instagram", Douyin: "抖音" };
   const items = [
     { label: zh ? "首页" : "Home", href: "/" },
     { label: zh ? "作品" : "Work", href: "/#selected-work", anchor: "#selected-work" },
@@ -122,7 +121,7 @@ export default function StaggeredMenu({ onAnchor }: { onAnchor: (anchor: string)
       </nav>
       <div className={styles.bottom}>
         <div className={styles.socials} aria-label={zh ? "社交链接" : "Social links"}>
-          {SOCIAL_LINKS.map(([label, href], index) => <a key={href} href={href} target="_blank" rel="noopener noreferrer" title={zh ? socialNames[label] : label} aria-label={`${zh ? socialNames[label] : label}${zh ? "（新窗口打开）" : " (opens in a new tab)"}`} style={{ "--item": index } as CSSProperties}><SocialIcon platform={label} /></a>)}
+          {SOCIAL_LINKS.map(([label, href], index) => <a key={href} href={href} target="_blank" rel="noopener noreferrer" title={zh ? SOCIAL_NAMES_ZH[label] : label} aria-label={`${zh ? SOCIAL_NAMES_ZH[label] : label}${zh ? "（新窗口打开）" : " (opens in a new tab)"}`} style={{ "--item": index } as CSSProperties}><SocialIcon platform={label} /></a>)}
         </div>
       </div>
     </div>
