@@ -186,18 +186,6 @@ export default function ArticleFooter({ updated }: { updated: string }) {
             />
           </a>
           <a
-            href="https://music.163.com/#/artist?id=121587079"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={FOOTER_ITEM_CLASS}
-          >
-            <AsciiScramble
-              text="NetEase Music"
-              startDelayMs={340}
-              letterDelayMs={20}
-            />
-          </a>
-          <a
             href="https://www.youtube.com/@yzs-cali-yang"
             target="_blank"
             rel="noopener noreferrer"
