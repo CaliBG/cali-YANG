@@ -34,7 +34,8 @@ export default function GridLines() {
 
   return (
     <svg
-      className={`z-20 fixed inset-0 pointer-events-none${light ? "" : " mix-blend-difference"}`}
+      data-home-grid
+      className={`z-20 fixed inset-0 pointer-events-none transition-opacity duration-300 motion-reduce:transition-none${light ? "" : " mix-blend-difference"}`}
       width="100%"
       height="100%"
       viewBox={`0 0 ${width} ${height}`}

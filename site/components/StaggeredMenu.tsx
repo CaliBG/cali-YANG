@@ -77,6 +77,7 @@ export default function StaggeredMenu({ onAnchor }: { onAnchor: (anchor: string)
     { label: zh ? "首页" : "Home", href: "/" },
     { label: zh ? "作品" : "Work", href: "/#selected-work", anchor: "#selected-work" },
     { label: zh ? "研究与投稿" : "Research", href: "/#research", anchor: "#research" },
+    { label: zh ? "证书与徽章" : "Credentials", href: "/#credentials", anchor: "#credentials" },
     { label: zh ? "联系" : "Contact", href: "/#contact", anchor: "#contact" },
     { label: zh ? "简历" : "Résumé", href: "/resume/" },
   ];

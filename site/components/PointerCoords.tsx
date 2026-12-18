@@ -29,6 +29,7 @@ export default function PointerCoords({
 
   return (
     <AsciiScramble
+      data-pointer-coords
       text={`${tx} X ${ty} Y`}
       letterDelayMs={40}
       scrambleColors={false}

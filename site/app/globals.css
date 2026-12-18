@@ -107,6 +107,10 @@ body {
   height: 100%;
   overflow: hidden;
 }
+/* Keep the fixed grid and cursor readout off the moving folder. */
+body:has([data-credential-folder="visible"]) [data-home-grid] { opacity: 0; }
+body:has([data-credential-folder="visible"]) [data-pointer-coords] { visibility: hidden; }
+
 html::-webkit-scrollbar,
 body::-webkit-scrollbar {
   width: 0;

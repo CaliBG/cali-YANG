@@ -7,6 +7,8 @@ import styles from "./invitation.module.css";
 import FallingGlass from "./FallingGlass";
 import CodeSlots, { type CodeSlotsStatus } from "./CodeSlots";
 
+const InvitationOpenContext = createContext(false);
+export const useInvitationOpen = () => useContext(InvitationOpenContext);
 const WarmupContext = createContext(false);
 export const useInvitationWarmup = () => useContext(WarmupContext);
 
@@ -110,7 +112,7 @@ export default function InvitationGate({ children }: { children: ReactNode }) {
 
   return <WarmupContext.Provider value={warmup}>
     <div ref={content} className={styles.content} inert={locked} aria-hidden={locked || undefined} data-portfolio-content>
-      {children}
+      <InvitationOpenContext.Provider value={!locked}>{children}</InvitationOpenContext.Provider>
     </div>
     {locked && <div ref={dialog} className={styles.gate} data-phase={phase} data-invitation-gate
       role="dialog" aria-modal="true" aria-labelledby="invitation-title"
